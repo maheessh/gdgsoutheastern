@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDG Southeastern</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- FAVICON ADDED -->
+    <link rel="icon" type="image/png" href="https://i.ibb.co/dsWx4bpd/GDGSELU.png">
+
+    <script>
+        // Apply Google's color palette via Tailwind config
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'google-blue': '#4285F4',
+                        'google-green': '#34A853',
+                        'google-yellow': '#FBBC05',
+                        'google-red': '#EA4335',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for the tabbed interface */
+        .tab {
+            @apply px-4 py-3 font-medium text-gray-600 border-b-2 border-transparent cursor-pointer hover:text-google-blue transition-all;
+        }
+        .tab.active {
+            @apply border-google-blue text-google-blue font-semibold;
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+        
+        /* UPDATED HERO STYLING */
+        /* Subtle hero background pattern inspired by geometric shapes */
+        .hero-bg {
+            position: relative; /* Required for pseudo-element */
+            overflow: hidden; /* Contain the pseudo-element */
+            background-color: #f8f9fa;
+            background-image: linear-gradient(135deg, rgba(66, 133, 244, 0.05) 25%, transparent 25%),
+                              linear-gradient(225deg, rgba(234, 67, 53, 0.05) 25%, transparent 25%),
+                              linear-gradient(45deg, rgba(251, 188, 5, 0.05) 25%, transparent 25%),
+                              linear-gradient(315deg, rgba(52, 168, 83, 0.05) 25%, #f8f9fa 25%);
+            background-size: 40px 40px;
+            z-index: 1; /* Establish a stacking context */
+        }
+
+        /* NEW RULE FOR LOGO WATERMARK */
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* Center the logo */
+            width: 500px; /* Adjust size as needed */
+            height: 500px; /* Adjust size as needed */
+            background-image: url('https://i.ibb.co/dsWx4bpd/GDGSELU.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.07; /* Make it very faint */
+            z-index: -1; /* Place it behind the content */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <!-- LOGO UPDATED -->
+                    <img class="h-10 w-auto" src="https://i.ibb.co/dsWx4bpd/GDGSELU.png" alt="GDG Southeastern Logo">
+                    <span class="font-bold text-xl text-gray-700">GDG Southeastern</span>
+                </div>
+                <div class="hidden sm:flex sm:space-x-8">
+                    <a href="#home" class="font-medium text-gray-600 hover:text-google-blue transition-colors">Home</a>
+                    <a href="#goals" class="font-medium text-gray-600 hover:text-google-blue transition-colors">Our Goals</a>
+                    <a href="#join-us" class="font-medium text-gray-600 hover:text-google-blue transition-colors">Get Involved</a>
+                </div>
+                <div class="sm:hidden">
+                    <!-- Mobile menu button can be added here -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-bg pt-24 pb-32">
+            <!-- ADDED 'relative z-10' TO KEEP CONTENT ON TOP OF WATERMARK -->
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
+                    Innovate, Connect, <span class="text-google-blue">Grow</span>.
+                </h1>
+                <p class="mt-6 text-xl text-gray-600 max-w-3xl mx-auto">
+                    Welcome to Google Developer Group Southeastern. We're a community of developers, designers, and tech enthusiasts passionate about building and learning with Google technologies.
+                </p>
+                <a href="#join-us" class="mt-10 inline-block bg-google-blue text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-blue-700 transition-all transform hover:scale-105">
+                    Join Our Community
+                </a>
+            </div>
+        </section>
+
+        <!-- Our Goals Section -->
+        <section id="goals" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-16">What We're About</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Goal 1: Career Advancement -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform hover:shadow-xl hover:-translate-y-1">
+                        <i data-lucide="briefcase" class="w-12 h-12 text-google-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold mb-3 text-google-blue">Career Advancement</h3>
+                        <p class="text-gray-600">
+                            Level up your skills with hands-on workshops, tech talks from industry experts, and networking opportunities that connect you to your next career move.
+                        </p>
+                    </div>
+
+                    <!-- Goal 2: Hackathon Organizing -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform hover:shadow-xl hover:-translate-y-1">
+                        <i data-lucide="code-2" class="w-12 h-12 text-google-green mb-4"></i>
+                        <h3 class="text-2xl font-semibold mb-3 text-google-green">Community Hackathons</h3>
+                        <p class="text-gray-600">
+                            We build, we break, we innovate. Join us in organizing and participating in exciting hackathons that solve real-world problems and push the boundaries of tech.
+                        </p>
+                    </div>
+
+                    <!-- Goal 3: Build Cool Things -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform hover:shadow-xl hover:-translate-y-1">
+                        <i data-lucide="rocket" class="w-12 h-12 text-google-red mb-4"></i>
+                        <h3 class="text-2xl font-semibold mb-3 text-google-red">Build Cool Things</h3>
+                        <p class="text-gray-600">
+                            From collaborative open-source projects to exploring cutting-edge Google tech (like AI, Cloud, and Flutter), we're a community that loves to build and learn.
+                        </p>
+                    </div>
+
+                    <!-- Goal 4: Community & Networking -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform hover:shadow-xl hover:-translate-y-1">
+                        <i data-lucide="users-2" class="w-12 h-12 text-google-yellow mb-4"></i>
+                        <h3 class="text-2xl font-semibold mb-3 text-google-yellow">Connect & Network</h3>
+                        <p class="text-gray-600">
+                            Meet fellow developers, designers, and tech enthusiasts. We're a diverse and inclusive community where the best ideas come from collaboration.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get Involved (Join Us) Section -->
+        <section id="join-us" class="py-20 bg-gray-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-4">Get Involved</h2>
+                <p class="text-xl text-gray-600 text-center max-w-2xl mx-auto mb-12">
+                    Whether you're a student, a professional, or just tech-curious, there's a place for you here.
+                </p>
+
+                <!-- Tab Navigation -->
+                <div class="flex justify-center border-b border-gray-300 mb-10" id="tab-nav">
+                    <button class="tab active !py-4" data-tab="member">
+                        <span class="text-lg leading-tight">Become a Member</span>
+                        <span class="text-xs text-gray-500 font-normal block mt-1">Join the community & attend events.</span>
+                    </button>
+                    <button class="tab !py-4" data-tab="board">
+                        <span class="text-lg leading-tight">Join the Board</span>
+                        <span class="text-xs text-gray-500 font-normal block mt-1">Apply for a leadership role.</span>
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="max-w-2xl mx-auto">
+                    <!-- Member Form -->
+                    <div id="member-form" class="form-section active">
+                        <form id="member-application-form" class="bg-white p-8 md:p-10 rounded-xl shadow-xl">
+                            <h3 class="text-3xl font-bold text-center mb-8 text-gray-800">Join as a Member</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="member-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                                    <input type="text" id="member-name" name="member-name" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue">
+                                </div>
+                                <div>
+                                    <label for="member-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                                    <input type="email" id="member-email" name="member-email" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue">
+                                </div>
+                                <div>
+                                    <label for="member-interest" class="block text-sm font-medium text-gray-700">Why do you want to join?</label>
+                                    <textarea id="member-interest" name="member-interest" rows="4" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue"></textarea>
+                                </div>
+                                <fieldset>
+                                    <legend class="block text-sm font-medium text-gray-700 mb-2">What topics interest you?</legend>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="flex items-center"><input type="checkbox" id="topic-ai" class="h-4 w-4 text-google-blue border-gray-300 rounded focus:ring-google-blue"><label for="topic-ai" class="ml-2 text-gray-700">AI / Machine Learning</label></div>
+                                        <div class="flex items-center"><input type="checkbox" id="topic-cloud" class="h-4 w-4 text-google-blue border-gray-300 rounded focus:ring-google-blue"><label for="topic-cloud" class="ml-2 text-gray-700">Google Cloud</label></div>
+                                        <div class="flex items-center"><input type="checkbox" id="topic-web" class="h-4 w-4 text-google-blue border-gray-300 rounded focus:ring-google-blue"><label for="topic-web" class="ml-2 text-gray-700">Web Technologies</label></div>
+                                        <div class="flex items-center"><input type="checkbox" id="topic-mobile" class="h-4 w-4 text-google-blue border-gray-300 rounded focus:ring-google-blue"><label for="topic-mobile" class="ml-2 text-gray-700">Mobile (Android/Flutter)</label></div>
+                                    </div>
+                                </fieldset>
+                                <div>
+                                    <button type="submit" class="w-full bg-google-blue text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 transition-all transform hover:scale-105">
+                                        Submit Application
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Board Form -->
+                    <div id="board-form" class="form-section">
+                        <form id="board-application-form" class="bg-white p-8 md:p-10 rounded-xl shadow-xl">
+                            <h3 class="text-3xl font-bold text-center mb-8 text-gray-800">Apply for a Board Position</h3>
+                            <div class="space-y-6">
+                                <div>
+                                    <label for="board-name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                                    <input type="text" id="board-name" name="board-name" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue">
+                                </div>
+                                <div>
+                                    <label for="board-email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                                    <input type="email" id="board-email" name="board-email" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue">
+                                </div>
+                                <div>
+                                    <label for="board-reason" class="block text-sm font-medium text-gray-700">Why are you interested in a board position?</label>
+                                    <textarea id="board-reason" name="board-reason" rows="4" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue"></textarea>
+                                </div>
+                                <div>
+                                    <label for="board-experience" class="block text-sm font-medium text-gray-700">Relevant Experience (Optional)</label>
+                                    <textarea id="board-experience" name="board-experience" rows="3" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue"></textarea>
+                                </div>
+                                <fieldset>
+                                    <legend class="block text-sm font-medium text-gray-700 mb-2">Which areas can you contribute to?</legend>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center"><input type="checkbox" id="area-events" class="h-4 w-4 text-google-green border-gray-300 rounded focus:ring-google-green"><label for="area-events" class="ml-2 text-gray-700">Event Planning & Logistics</label></div>
+                                        <div class="flex items-center"><input type="checkbox" id="area-sponsors" class="h-4 w-4 text-google-green border-gray-300 rounded focus:ring-google-green"><label for="area-sponsors" class="ml-2 text-gray-700">Sponsorships & Partnerships</label></div>
+                                        <div class="flex items-center"><input type="checkbox" id="area-marketing" class="h-4 w-4 text-google-green border-gray-300 rounded focus:ring-google-green"><label for="area-marketing" class="ml-2 text-gray-700">Marketing & Social Media</label></div>
+                                        <div class="flex items-center"><input type="checkbox" id="area-tech" class="h-4 w-4 text-google-green border-gray-300 rounded focus:ring-google-green"><label for="area-tech" class="ml-2 text-gray-700">Technical Content & Speakers</label></div>
+                                    </div>
+                                </fieldset>
+                                <div>
+                                    <button type="submit" class="w-full bg-google-green text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-green-700 transition-all transform hover:scale-105">
+                                        Submit Board Application
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meet the Team Section -->
+        <section id="team" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-16">Meet the Team</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12">
+                    
+                    <!-- Team Card 1 -->
+                    <div class="text-center">
+                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://i.ibb.co/G4pr6TYZ/1516255595243.jpg" alt="Team Member Photo">
+                        <h3 class="text-xl font-semibold text-gray-900">Dr. Ghassan Alkadi</h3>
+                        <p class="text-google-blue font-medium">Faculty Advisor</p>
+                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
+                            <a href="#" class="hover:text-google-blue"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-google-blue"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Team Card 2 -->
+                    <div class="text-center">
+                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://i.ibb.co/mVJq7RTF/IMG-1555.jpg" alt="Team Member Photo">
+                        <h3 class="text-xl font-semibold text-gray-900">Mahesh Pandit</h3>
+                        <p class="text-google-green font-medium">Organizer</p>
+                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
+                            <a href="#" class="hover:text-google-green"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-google-green"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Team Card 3 -->
+                    <div class="text-center">
+                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://media.licdn.com/dms/image/v2/D5603AQHPKRn3yuT8oA/profile-displayphoto-crop_800_800/B56ZnQ7NSFKIAM-/0/1760146806653?e=1763596800&v=beta&t=2-ngyCwryc2UWI7QQkAtwBrs_jOHeP24jvepzT4nXxs" alt="Team Member Photo">
+                        <h3 class="text-xl font-semibold text-gray-900">Niraj Bhatta</h3>
+                        <p class="text-google-yellow font-medium">Organizer</p>
+                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
+                            <a href="#" class="hover:text-google-yellow"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-google-yellow"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Team Card 4 -->
+                    <div class="text-center">
+                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://media.licdn.com/dms/image/v2/D5603AQGciXDerxDFMw/profile-displayphoto-scale_400_400/B56ZnEcsUtG0Ag-/0/1759937481581?e=1763596800&v=beta&t=pTAHwjhNrG6rcW4DCNE27Nt_UMv4Kin0qc2MYScAW34" alt="Team Member Photo">
+                        <h3 class="text-xl font-semibold text-gray-900">Subin Bista</h3>
+                        <p class="text-google-red font-medium">Organizer</p>
+                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
+                            <a href="#" class="hover:text-google-red"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-google-red"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    
+                    <!-- Team Card 5 -->
+                    <div class="text-center">
+                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://media.licdn.com/dms/image/v2/D5603AQEeyyBB_4Z-PQ/profile-displayphoto-scale_400_400/B56ZnEOFQtKAAk-/0/1759933651362?e=1763596800&v=beta&t=aa0a05NU-dy1QmMoSmr1lnMvVpDsjkXtsNWZyPptdd8" alt="Team Member Photo">
+                        <h3 class="text-xl font-semibold text-gray-900">Aakash Poudel</h3>
+                        <p class="text-gray-600 font-medium">Organizer</p>
+                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
+                            <a href="#" class="hover:text-gray-900"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="hover:text-gray-900"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center items-center space-x-3 mb-4">
+                <!-- LOGO UPDATED with white background for dark footer -->
+                <img class="h-10 w-auto bg-white p-1 rounded-md" src="https://i.ibb.co/dsWx4bpd/GDGSELU.png" alt="GDG Southeastern Logo">
+                <span class="font-bold text-xl text-white">GDG Southeastern</span>
+            </div>
+            <!-- Social Icons can go here -->
+            <div class="flex justify-center space-x-6 my-6">
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="github" class="w-6 h-6"></i></a>
+            </div>
+            <p class="text-sm">
+                Disclaimer: GDG Southeastern is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation.
+            </p>
+            <p class="text-sm mt-2">&copy; 2025 GDG Southeastern. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Success Message Modal (hidden by default) -->
+    <div id="message-box" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white p-8 rounded-lg shadow-xl text-center max-w-sm w-full">
+            <p id="message-text" class="text-lg font-medium text-gray-800 mb-6">Thank you!</p>
+            <button id="close-message" class="bg-google-blue text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition-all">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- 
+      =====================================================
+      UPDATED JAVASCRIPT
+      This section now includes the full logic to send
+      form data to your Google Apps Script.
+      =====================================================
+    -->
+    <script>
+        // Activate Lucide Icons
+        lucide.createIcons();
+
+        // --- FORM & TAB LOGIC ---
+
+        // --- URL From Google Apps Script ---
+        // This is the URL you provided from your deployed Google Apps Script.
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEzduJ8hSNH01xKdEyCnga5CMQCXYQPBFTKz2zFcThpCvYXhMkyWURWBPU_RV44bPp6Q/exec";
+
+        // Get elements
+        const tabNav = document.getElementById('tab-nav');
+        const tabs = tabNav.querySelectorAll('.tab');
+        const formSections = document.querySelectorAll('.form-section');
+        const messageBox = document.getElementById('message-box');
+        const messageText = document.getElementById('message-text');
+        const closeMessageBtn = document.getElementById('close-message');
+        const memberForm = document.getElementById('member-application-form');
+        const boardForm = document.getElementById('board-application-form');
+
+        // Tab functionality
+        tabNav.addEventListener('click', (e) => {
+            // Use .closest() to make sure clicking the text inside the button still works
+            const tabButton = e.target.closest('.tab');
+            if (tabButton) {
+                const tabId = tabButton.dataset.tab;
+
+                // Update tabs
+                tabs.forEach(tab => tab.classList.remove('active'));
+                tabButton.classList.add('active');
+
+                // Update content
+                formSections.forEach(section => {
+                    if (section.id === `${tabId}-form`) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+            }
+        });
+
+        // Function to show the success/error message
+        function showMessage(message, isError = false) {
+            messageText.textContent = message;
+            // You could style the error state differently if you want
+            messageBox.classList.remove('hidden');
+        }
+
+        // Close message box
+        closeMessageBtn.addEventListener('click', () => {
+            messageBox.classList.add('hidden');
+        });
+
+        // Handle Member Form Submission
+        memberForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Stop default form submission
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.textContent;
+            
+            // Disable button and show loading text
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+
+            // Collect form data into a structured object
+            const memberData = {
+                formType: 'member', // This tells our Google Script which sheet to use
+                name: document.getElementById('member-name').value,
+                email: document.getElementById('member-email').value,
+                interest: document.getElementById('member-interest').value,
+                topics: {
+                    ai: document.getElementById('topic-ai').checked,
+                    cloud: document.getElementById('topic-cloud').checked,
+                    web: document.getElementById('topic-web').checked,
+                    mobile: document.getElementById('topic-mobile').checked
+                }
+            };
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8', // Use text/plain for this method
+                    },
+                    mode: 'no-cors', // Required for this type of Google Script request
+                    body: JSON.stringify(memberData),
+                });
+                
+                // NOTE: "no-cors" mode means we can't actually read the response.
+                // We'll just assume it worked if the request didn't throw an error.
+                // This is a limitation of this simple Google Apps Script method.
+                
+                showMessage('Thank you for your interest! We will get back to you soon.');
+                e.target.reset(); // Clear the form
+
+            } catch (error) {
+                // Handle network errors
+                console.error('Member form submission error:', error);
+                showMessage('An error occurred. Please try again later.', true);
+            } finally {
+                // Re-enable button and restore text
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        });
+
+        // Handle Board Form Submission
+        boardForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Stop default form submission
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.textContent;
+            
+            // Disable button and show loading text
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+
+            // Collect form data
+            const boardData = {
+                formType: 'board', // This tells our Google Script which sheet to use
+                name: document.getElementById('board-name').value,
+                email: document.getElementById('board-email').value,
+                reason: document.getElementById('board-reason').value,
+                experience: document.getElementById('board-experience').value,
+                areas: {
+                    events: document.getElementById('area-events').checked,
+                    sponsors: document.getElementById('area-sponsors').checked,
+                    marketing: document.getElementById('area-marketing').checked,
+                    tech: document.getElementById('area-tech').checked
+                }
+            };
+
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8', // Use text/plain
+                    },
+                    mode: 'no-cors', // Required
+                    body: JSON.stringify(boardData),
+                });
+                
+                // As above, we can't read the response, so we'll be optimistic.
+                showMessage('Thank you for applying! The board will review your application.');
+                e.target.reset(); // Clear the form
+
+            } catch (error) {
+                // Handle network errors
+                console.error('Board form submission error:', error);
+                showMessage('An error occurred. Please try again later.', true);
+            } finally {
+                // Re-enable button and restore text
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        });
+
+    </script>
+</body>
+</html>
+
