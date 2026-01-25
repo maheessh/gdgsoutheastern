@@ -1,538 +1,1080 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GDG Southeastern</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Inter Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <title>LionHacks 2026 | GDG Southeastern</title>
     
-    <!-- FAVICON ADDED -->
-    <link rel="icon" type="image/png" href="https://i.ibb.co/dsWx4bpd/GDGSELU.png">
+    <!-- 1. Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- 3. Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
     <script>
-        // Apply Google's color palette via Tailwind config
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        'google-blue': '#4285F4',
-                        'google-green': '#34A853',
-                        'google-yellow': '#FBBC05',
-                        'google-red': '#EA4335',
+                        lionGreen: '#00261C',     /* Deep Jungle Green */
+                        lionGreenLight: '#004d38', 
+                        lionGold: '#FFD700',       /* Bright Gold */
+                        lionGoldDim: '#B8860B',    
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-glow': 'pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.3', transform: 'scale(1)' },
+                            '50%': { opacity: '0.6', transform: 'scale(1.1)' },
+                        }
                     }
                 }
             }
         }
     </script>
+
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-        }
-        /* Custom styles for the tabbed interface */
-        .tab {
-            @apply px-4 py-3 font-medium text-gray-600 border-b-2 border-transparent cursor-pointer hover:text-google-blue transition-all;
-        }
-        .tab.active {
-            @apply border-google-blue text-google-blue font-semibold;
-        }
-        .form-section {
-            display: none;
-        }
-        .form-section.active {
-            display: block;
-        }
-        
-        /* UPDATED HERO STYLING */
-        /* Subtle hero background pattern inspired by geometric shapes */
-        .hero-bg {
-            position: relative; /* Required for pseudo-element */
-            overflow: hidden; /* Contain the pseudo-element */
-            background-color: #f8f9fa;
-            background-image: linear-gradient(135deg, rgba(66, 133, 244, 0.05) 25%, transparent 25%),
-                              linear-gradient(225deg, rgba(234, 67, 53, 0.05) 25%, transparent 25%),
-                              linear-gradient(45deg, rgba(251, 188, 5, 0.05) 25%, transparent 25%),
-                              linear-gradient(315deg, rgba(52, 168, 83, 0.05) 25%, #f8f9fa 25%);
-            background-size: 40px 40px;
-            z-index: 1; /* Establish a stacking context */
+            background-color: #000504;
+            color: white;
+            overflow-x: hidden;
+            cursor: default;
         }
 
-        /* NEW RULE FOR LOGO WATERMARK */
-        .hero-bg::before {
-            content: '';
+        /* Canvas Background */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* The High-End Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #B8860B, #FFD700, #F0E68C, #B8860B);
+            background-size: 200% auto;
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Gold Sponsor Title Hover Effect */
+        .gold-sponsor-title {
+            position: relative;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .gold-sponsor-title:hover {
+            background: linear-gradient(to right, #B8860B, #FFD700, #F0E68C, #FFD700, #B8860B);
+            background-size: 200% auto;
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            animation: shine 1.5s linear infinite;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 215, 0, 0.6);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(255, 215, 0, 0.15);
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        /* Glitch Effect for Title */
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch {
+            position: relative;
+            color: white;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%); /* Center the logo */
-            width: 500px; /* Adjust size as needed */
-            height: 500px; /* Adjust size as needed */
-            background-image: url('https://i.ibb.co/dsWx4bpd/GDGSELU.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            opacity: 0.07; /* Make it very faint */
-            z-index: -1; /* Place it behind the content */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000504;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 #FFD700;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 #00ff9d;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            4.166666667% { clip: rect(91px, 9999px, 43px, 0); }
+            8.333333333% { clip: rect(6px, 9999px, 86px, 0); }
+            12.5% { clip: rect(63px, 9999px, 14px, 0); }
+            16.66666667% { clip: rect(18px, 9999px, 49px, 0); }
+            20.83333333% { clip: rect(96px, 9999px, 83px, 0); }
+            100% { clip: rect(67px, 9999px, 93px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            4.166666667% { clip: rect(59px, 9999px, 63px, 0); }
+            8.333333333% { clip: rect(93px, 9999px, 39px, 0); }
+            12.5% { clip: rect(25px, 9999px, 14px, 0); }
+            16.66666667% { clip: rect(69px, 9999px, 20px, 0); }
+            20.83333333% { clip: rect(26px, 9999px, 16px, 0); }
+            100% { clip: rect(9px, 9999px, 31px, 0); }
+        }
+
+        /* NexHacks-inspired Marquee */
+        .marquee {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 1rem;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            gap: 3rem;
+            min-width: 100%;
+            animation: scroll 30s linear infinite;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+        .marquee-content span {
+            font-size: 1.25rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            white-space: nowrap;
+        }
+
+        /* Gradient border animation */
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(#000504, #000504) padding-box,
+                        linear-gradient(135deg, #FFD700, #00261C, #FFD700) border-box;
+            border: 2px solid transparent;
+        }
+
+        /* Floating shapes */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: float-shape 8s ease-in-out infinite;
+        }
+        @keyframes float-shape {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-900 antialiased">
+<body class="antialiased selection:bg-lionGold selection:text-black">
 
-    <!-- Header / Navigation -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center space-x-3">
-                    <!-- LOGO UPDATED -->
-                    <img class="h-10 w-auto" src="https://i.ibb.co/dsWx4bpd/GDGSELU.png" alt="GDG Southeastern Logo">
-                    <span class="font-bold text-xl text-gray-700">GDG Southeastern</span>
+    <!-- CANVAS BACKGROUND -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- FLOATING NAVIGATION -->
+    <div class="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
+        <nav class="bg-lionGreen/70 backdrop-blur-xl border border-white/10 rounded-full px-6 py-3 flex items-center shadow-2xl transition-all duration-300 hover:border-lionGold/30 hover:bg-lionGreen/90 max-w-5xl w-full justify-between" data-aos="fade-down" data-aos-duration="800">
+            
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-gradient-to-br from-lionGold to-lionGoldDim rounded-full flex items-center justify-center text-black font-bold font-display transform group-hover:rotate-12 transition-transform shadow-[0_0_15px_rgba(255,215,0,0.4)]">L</div>
+                <div class="text-lg font-bold font-display tracking-widest hidden sm:block">
+                    <span class="text-white group-hover:text-lionGold transition-colors">LION</span>HACKS
                 </div>
-                <div class="hidden sm:flex sm:space-x-8">
-                    <a href="#home" class="font-medium text-gray-600 hover:text-google-blue transition-colors">Home</a>
-                    <a href="#goals" class="font-medium text-gray-600 hover:text-google-blue transition-colors">Our Goals</a>
-                    <a href="#join-us" class="font-medium text-gray-600 hover:text-google-blue transition-colors">Get Involved</a>
-                </div>
-                <div class="sm:hidden">
-                    <!-- Mobile menu button can be added here -->
-                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-1">
+                <a href="#about" class="px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-lionGold hover:bg-white/5 rounded-full transition-all">About</a>
+                <a href="#tracks" class="px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-lionGold hover:bg-white/5 rounded-full transition-all">Tracks</a>
+                <a href="#schedule" class="px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-lionGold hover:bg-white/5 rounded-full transition-all">Schedule</a>
+                <a href="#faq" class="px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-lionGold hover:bg-white/5 rounded-full transition-all">FAQ</a>
+                <a href="#sponsors" class="px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-lionGold hover:bg-white/5 rounded-full transition-all">Sponsors</a>
             </div>
+            
+            <a href="https://forms.gle/USQb6NPmysJvCxDT9" target="_blank" class="px-6 py-2 bg-lionGold text-lionGreen font-bold text-sm rounded-full hover:bg-white hover:scale-105 transition transform shadow-[0_0_20px_rgba(255,215,0,0.3)] flex items-center gap-2">
+                REGISTER <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
         </nav>
-    </header>
-
-    <!-- Main Content -->
-    <main>
-
-        <!-- Hero Section -->
-        <section id="home" class="hero-bg pt-24 pb-32">
-            <!-- ADDED 'relative z-10' TO KEEP CONTENT ON TOP OF WATERMARK -->
-            <div class="container mx-auto px-4 text-center relative z-10">
-                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
-                    Innovate, Connect, <span class="text-google-blue">Grow</span>.
-                </h1>
-                <p class="mt-6 text-xl text-gray-600 max-w-3xl mx-auto">
-                    Welcome to Google Developer Group Southeastern. We're a community of developers, designers, and tech enthusiasts passionate about building and learning with Google technologies.
-                </p>
-                <a href="#join-us" class="mt-10 inline-block bg-google-blue text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-blue-700 transition-all transform hover:scale-105">
-                    Join Our Community
-                </a>
-
-                <a href="https://forms.gle/GvGuQu8SZxM9Kf4t9" class="mt-10 inline-block bg-google-blue text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-blue-700 transition-all transform hover:scale-105">
-                    RSVP For Trivia
-                </a>
-            </div>
-        </section>
-
-        <!-- Our Goals Section -->
-        <section id="goals" class="py-20">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold text-center mb-16">What We're About</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    
-                    <!-- Goal 1: Career Advancement -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform hover:shadow-xl hover:-translate-y-1">
-                        <i data-lucide="briefcase" class="w-12 h-12 text-google-blue mb-4"></i>
-                        <h3 class="text-2xl font-semibold mb-3 text-google-blue">Career Advancement</h3>
-                        <p class="text-gray-600">
-                            Level up your skills with hands-on workshops, tech talks from industry experts, and networking opportunities that connect you to your next career move.
-                        </p>
-                    </div>
-
-                    <!-- Goal 2: Hackathon Organizing -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform hover:shadow-xl hover:-translate-y-1">
-                        <i data-lucide="code-2" class="w-12 h-12 text-google-green mb-4"></i>
-                        <h3 class="text-2xl font-semibold mb-3 text-google-green">Community Hackathons</h3>
-                        <p class="text-gray-600">
-                            We build, we break, we innovate. Join us in organizing and participating in exciting hackathons that solve real-world problems and push the boundaries of tech.
-                        </p>
-                    </div>
-
-                    <!-- Goal 3: Build Cool Things -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform hover:shadow-xl hover:-translate-y-1">
-                        <i data-lucide="rocket" class="w-12 h-12 text-google-red mb-4"></i>
-                        <h3 class="text-2xl font-semibold mb-3 text-google-red">Build Cool Things</h3>
-                        <p class="text-gray-600">
-                            From collaborative open-source projects to exploring cutting-edge Google tech (like AI, Cloud, and Flutter), we're a community that loves to build and learn.
-                        </p>
-                    </div>
-
-                    <!-- Goal 4: Community & Networking -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg transform transition-transform hover:shadow-xl hover:-translate-y-1">
-                        <i data-lucide="users-2" class="w-12 h-12 text-google-yellow mb-4"></i>
-                        <h3 class="text-2xl font-semibold mb-3 text-google-yellow">Connect & Network</h3>
-                        <p class="text-gray-600">
-                            Meet fellow developers, designers, and tech enthusiasts. We're a diverse and inclusive community where the best ideas come from collaboration.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Get Involved (Join Us) Section -->
-        <section id="join-us" class="py-20 bg-gray-100">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold text-center mb-4">Get Involved</h2>
-                <p class="text-xl text-gray-600 text-center max-w-2xl mx-auto mb-12">
-                    Whether you're a student, a professional, or just tech-curious, there's a place for you here.
-                </p>
-
-                <!-- Tab Navigation -->
-                <div class="flex justify-center border-b border-gray-300 mb-10" id="tab-nav">
-                    <button class="tab active !py-4" data-tab="member">
-                        <span class="text-lg leading-tight">Become a Member</span>
-                        <span class="text-xs text-gray-500 font-normal block mt-1">Join the community & attend events.</span>
-                    </button>
-                    <button class="tab !py-4" data-tab="board">
-                        <span class="text-lg leading-tight">Join the Board</span>
-                        <span class="text-xs text-gray-500 font-normal block mt-1">Apply for a leadership role.</span>
-                    </button>
-                </div>
-
-                <!-- Tab Content -->
-                <div class="max-w-2xl mx-auto">
-                    <!-- Member Form -->
-                    <div id="member-form" class="form-section active">
-                        <form id="member-application-form" class="bg-white p-8 md:p-10 rounded-xl shadow-xl">
-                            <h3 class="text-3xl font-bold text-center mb-8 text-gray-800">Join as a Member</h3>
-                            <div class="space-y-6">
-                                <div>
-                                    <label for="member-name" class="block text-sm font-medium text-gray-700">Full Name</label>
-                                    <input type="text" id="member-name" name="member-name" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue">
-                                </div>
-                                <div>
-                                    <label for="member-email" class="block text-sm font-medium text-gray-700">Email Address</label>
-                                    <input type="email" id="member-email" name="member-email" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue">
-                                </div>
-                                <div>
-                                    <label for="member-interest" class="block text-sm font-medium text-gray-700">Why do you want to join?</label>
-                                    <textarea id="member-interest" name="member-interest" rows="4" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue"></textarea>
-                                </div>
-                                <fieldset>
-                                    <legend class="block text-sm font-medium text-gray-700 mb-2">What topics interest you?</legend>
-                                    <div class="grid grid-cols-2 gap-4">
-                                        <div class="flex items-center"><input type="checkbox" id="topic-ai" class="h-4 w-4 text-google-blue border-gray-300 rounded focus:ring-google-blue"><label for="topic-ai" class="ml-2 text-gray-700">AI / Machine Learning</label></div>
-                                        <div class="flex items-center"><input type="checkbox" id="topic-cloud" class="h-4 w-4 text-google-blue border-gray-300 rounded focus:ring-google-blue"><label for="topic-cloud" class="ml-2 text-gray-700">Google Cloud</label></div>
-                                        <div class="flex items-center"><input type="checkbox" id="topic-web" class="h-4 w-4 text-google-blue border-gray-300 rounded focus:ring-google-blue"><label for="topic-web" class="ml-2 text-gray-700">Web Technologies</label></div>
-                                        <div class="flex items-center"><input type="checkbox" id="topic-mobile" class="h-4 w-4 text-google-blue border-gray-300 rounded focus:ring-google-blue"><label for="topic-mobile" class="ml-2 text-gray-700">Mobile (Android/Flutter)</label></div>
-                                    </div>
-                                </fieldset>
-                                <div>
-                                    <button type="submit" class="w-full bg-google-blue text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 transition-all transform hover:scale-105">
-                                        Submit Application
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Board Form -->
-                    <div id="board-form" class="form-section">
-                        <form id="board-application-form" class="bg-white p-8 md:p-10 rounded-xl shadow-xl">
-                            <h3 class="text-3xl font-bold text-center mb-8 text-gray-800">Apply for a Board Position</h3>
-                            <div class="space-y-6">
-                                <div>
-                                    <label for="board-name" class="block text-sm font-medium text-gray-700">Full Name</label>
-                                    <input type="text" id="board-name" name="board-name" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue">
-                                </div>
-                                <div>
-                                    <label for="board-email" class="block text-sm font-medium text-gray-700">Email Address</label>
-                                    <input type="email" id="board-email" name="board-email" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue">
-                                </div>
-                                <div>
-                                    <label for="board-reason" class="block text-sm font-medium text-gray-700">Why are you interested in a board position?</label>
-                                    <textarea id="board-reason" name="board-reason" rows="4" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue"></textarea>
-                                </div>
-                                <div>
-                                    <label for="board-experience" class="block text-sm font-medium text-gray-700">Relevant Experience (Optional)</label>
-                                    <textarea id="board-experience" name="board-experience" rows="3" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-google-blue focus:border-google-blue"></textarea>
-                                </div>
-                                <fieldset>
-                                    <legend class="block text-sm font-medium text-gray-700 mb-2">Which areas can you contribute to?</legend>
-                                    <div class="space-y-2">
-                                        <div class="flex items-center"><input type="checkbox" id="area-events" class="h-4 w-4 text-google-green border-gray-300 rounded focus:ring-google-green"><label for="area-events" class="ml-2 text-gray-700">Event Planning & Logistics</label></div>
-                                        <div class="flex items-center"><input type="checkbox" id="area-sponsors" class="h-4 w-4 text-google-green border-gray-300 rounded focus:ring-google-green"><label for="area-sponsors" class="ml-2 text-gray-700">Sponsorships & Partnerships</label></div>
-                                        <div class="flex items-center"><input type="checkbox" id="area-marketing" class="h-4 w-4 text-google-green border-gray-300 rounded focus:ring-google-green"><label for="area-marketing" class="ml-2 text-gray-700">Marketing & Social Media</label></div>
-                                        <div class="flex items-center"><input type="checkbox" id="area-tech" class="h-4 w-4 text-google-green border-gray-300 rounded focus:ring-google-green"><label for="area-tech" class="ml-2 text-gray-700">Technical Content & Speakers</label></div>
-                                    </div>
-                                </fieldset>
-                                <div>
-                                    <button type="submit" class="w-full bg-google-green text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-green-700 transition-all transform hover:scale-105">
-                                        Submit Board Application
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Meet the Team Section -->
-        <section id="team" class="py-20">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold text-center mb-16">Meet the Team</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12">
-                    
-                    <!-- Team Card 1 -->
-                    <div class="text-center">
-                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://i.ibb.co/G4pr6TYZ/1516255595243.jpg" alt="Team Member Photo">
-                        <h3 class="text-xl font-semibold text-gray-900">Dr. Ghassan Alkadi</h3>
-                        <p class="text-google-blue font-medium">Faculty Advisor</p>
-                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
-                            <a href="#" class="hover:text-google-blue"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                            <a href="#" class="hover:text-google-blue"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- Team Card 2 -->
-                    <div class="text-center">
-                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://i.ibb.co/mVJq7RTF/IMG-1555.jpg" alt="Team Member Photo">
-                        <h3 class="text-xl font-semibold text-gray-900">Mahesh Pandit</h3>
-                        <p class="text-google-green font-medium">Organizer</p>
-                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
-                            <a href="#" class="hover:text-google-green"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                            <a href="#" class="hover:text-google-green"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- Team Card 3 -->
-                    <div class="text-center">
-                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://i.ibb.co/ZzV5tD6f/1760146806734.jpg" alt="Team Member Photo">
-                        <h3 class="text-xl font-semibold text-gray-900">Niraj Bhatta</h3>
-                        <p class="text-google-yellow font-medium">Organizer</p>
-                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
-                            <a href="#" class="hover:text-google-yellow"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                            <a href="#" class="hover:text-google-yellow"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- Team Card 4 -->
-                    <div class="text-center">
-                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://i.ibb.co/WpftcKVg/1759937481581.jpg" alt="Team Member Photo">
-                        <h3 class="text-xl font-semibold text-gray-900">Subin Bista</h3>
-                        <p class="text-google-red font-medium">Organizer</p>
-                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
-                            <a href="#" class="hover:text-google-red"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                            <a href="#" class="hover:text-google-red"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                        </div>
-                    </div>
-                    
-                    <!-- Team Card 5 -->
-                    <div class="text-center">
-                        <img class="w-32 h-32 rounded-full mx-auto mb-4 object-cover shadow-lg" src="https://i.ibb.co/LzsHHWZv/1759933651276.jpg" alt="Team Member Photo">
-                        <h3 class="text-xl font-semibold text-gray-900">Aakash Poudel</h3>
-                        <p class="text-gray-600 font-medium">Organizer</p>
-                        <div class="flex justify-center space-x-4 mt-3 text-gray-500">
-                            <a href="#" class="hover:text-gray-900"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                            <a href="#" class="hover:text-gray-900"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-gray-400 py-12">
-        <div class="container mx-auto px-4 text-center">
-            <div class="flex justify-center items-center space-x-3 mb-4">
-                <!-- LOGO UPDATED with white background for dark footer -->
-                <img class="h-10 w-auto bg-white p-1 rounded-md" src="https://i.ibb.co/dsWx4bpd/GDGSELU.png" alt="GDG Southeastern Logo">
-                <span class="font-bold text-xl text-white">GDG Southeastern</span>
-            </div>
-            <!-- Social Icons can go here -->
-            <div class="flex justify-center space-x-6 my-6">
-                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="twitter" class="w-6 h-6"></i></a>
-                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
-                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="github" class="w-6 h-6"></i></a>
-            </div>
-            <p class="text-sm">
-                Disclaimer: GDG Southeastern is an independent group; our activities and the opinions expressed here should in no way be linked to Google, the corporation.
-            </p>
-            <p class="text-sm mt-2">&copy; 2025 GDG Southeastern. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Success Message Modal (hidden by default) -->
-    <div id="message-box" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
-        <div class="bg-white p-8 rounded-lg shadow-xl text-center max-w-sm w-full">
-            <p id="message-text" class="text-lg font-medium text-gray-800 mb-6">Thank you!</p>
-            <button id="close-message" class="bg-google-blue text-white font-semibold py-2 px-6 rounded-lg hover:bg-blue-700 transition-all">
-                Close
-            </button>
-        </div>
     </div>
 
-    <!-- 
-      =====================================================
-      UPDATED JAVASCRIPT
-      This section now includes the full logic to send
-      form data to your Google Apps Script.
-      =====================================================
-    -->
+    <!-- HERO SECTION -->
+    <header class="relative min-h-screen flex items-center justify-center pt-24 pb-32 overflow-hidden">
+        
+        <!-- Deep Ambient Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-lionGreenLight opacity-20 rounded-full blur-[150px] animate-pulse-glow z-0"></div>
+
+        <div class="text-center z-10 px-4 flex flex-col items-center w-full max-w-6xl">
+            
+            <!-- Date Badge -->
+            <div data-aos="fade-down" data-aos-delay="200" class="inline-flex items-center gap-2 mb-8 px-5 py-2 rounded-full border border-lionGold/30 bg-black/40 backdrop-blur-md text-lionGold text-xs font-bold tracking-[0.25em] shadow-lg hover:border-lionGold transition-colors cursor-default">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                MARCH 14, 2026
+            </div>
+
+            <!-- Floating Lion Image Container -->
+            <div class="animate-float mb-10 relative z-20 group" data-aos="zoom-in" data-aos-duration="1200">
+                <!-- Intense Golden Glow Effect Behind Image -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-lionGold blur-[90px] opacity-40 rounded-full group-hover:opacity-60 transition-opacity duration-500"></div>
+                
+                <!-- 
+                    INSTRUCTIONS:
+                    1. Save your lion image as "lion.png" in the same folder.
+                    2. If your image has a different name, change src="lion.png" below.
+                -->
+                <img 
+                    src="https://storage.googleapis.com/lsusports-com/2021/09/eddabf37-slu_1_lion_3color.png" 
+                    alt="Southeastern Louisiana Lions Logo" 
+                    class="relative w-72 h-72 md:w-96 md:h-96 object-contain mx-auto drop-shadow-2xl filter brightness-110 transform group-hover:scale-105 transition-transform duration-500"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+
+                <!-- Fallback Text if Image Missing -->
+                <div class="hidden text-center p-10 border border-lionGold/30 rounded-2xl bg-black/50 backdrop-blur-md">
+                     <div class="text-4xl mb-2">🦁</div>
+                     <p class="text-lionGold text-xs font-mono uppercase">Image "lion.png" not found</p>
+                </div>
+            </div>
+
+            <!-- Main Title with Glitch Effect -->
+            <div class="glitch-wrapper mb-6" data-aos="fade-up" data-aos-delay="400">
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-black font-display leading-[0.9] text-white glitch" data-text="CODE WITH">
+                    CODE WITH
+                </h1>
+                <h1 class="text-6xl md:text-8xl lg:text-9xl font-black font-display leading-[0.9] mt-2">
+                    <span class="text-gold-gradient">PRIDE.</span>
+                </h1>
+            </div>
+            
+            <p class="text-lg md:text-2xl text-gray-400 max-w-2xl mx-auto mb-10 font-light leading-relaxed" data-aos="fade-up" data-aos-delay="500">
+                Organized by <strong class="text-white">GDG SELU x Northoaks STEM Center</strong>. <br>
+                <span class="text-white font-medium">Build. Innovate. Roar.</span>
+            </p>
+            
+            <!-- Buttons -->
+            <div class="flex flex-col md:flex-row gap-5 justify-center w-full md:w-auto" data-aos="fade-up" data-aos-delay="600">
+                <a href="https://forms.gle/USQb6NPmysJvCxDT9" target="_blank" class="group relative px-8 py-4 bg-lionGold text-lionGreen font-bold text-lg rounded-xl overflow-hidden transition-all hover:scale-105 shadow-[0_0_40px_rgba(255,215,0,0.3)] inline-block text-center">
+                    <div class="absolute inset-0 w-full h-full bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    <span class="relative flex items-center gap-2">Apply Now <i data-lucide="zap" class="w-5 h-5 fill-current"></i></span>
+                </a>
+                <button class="px-8 py-4 border border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold text-lg rounded-xl transition backdrop-blur-md flex items-center justify-center gap-2 hover:border-lionGold/50">
+                    <i data-lucide="message-square"></i> Join Discord
+                </button>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="mt-20 grid grid-cols-4 gap-4 md:gap-8 text-center w-full max-w-2xl" data-aos="fade-up" data-aos-delay="800">
+                <div class="glass-card p-4 rounded-2xl flex flex-col justify-center items-center">
+                    <div class="text-3xl md:text-4xl font-black text-white font-display" id="days">00</div>
+                    <div class="text-[10px] text-lionGold uppercase tracking-widest font-bold mt-1">Days</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl flex flex-col justify-center items-center">
+                    <div class="text-3xl md:text-4xl font-black text-white font-display" id="hours">00</div>
+                    <div class="text-[10px] text-lionGold uppercase tracking-widest font-bold mt-1">Hrs</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl flex flex-col justify-center items-center">
+                    <div class="text-3xl md:text-4xl font-black text-white font-display" id="minutes">00</div>
+                    <div class="text-[10px] text-lionGold uppercase tracking-widest font-bold mt-1">Min</div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl flex flex-col justify-center items-center">
+                    <div class="text-3xl md:text-4xl font-black text-white font-display" id="seconds">00</div>
+                    <div class="text-[10px] text-lionGold uppercase tracking-widest font-bold mt-1">Sec</div>
+                </div>
+            </div>
+            <p class="mt-4 text-sm text-lionGold uppercase tracking-widest font-bold">Event Starts (March 14)</p>
+        </div>
+
+        <!-- NexHacks-inspired Animated Marquee -->
+        <div class="absolute bottom-0 left-0 right-0 py-4 border-t border-b border-white/5 bg-black/40 backdrop-blur-sm">
+            <div class="marquee">
+                <div class="marquee-content">
+                    <span class="text-lionGold">BUILD</span>
+                    <span class="text-white">•</span>
+                    <span class="text-white">INNOVATE</span>
+                    <span class="text-lionGold">•</span>
+                    <span class="text-lionGold">CODE</span>
+                    <span class="text-white">•</span>
+                    <span class="text-white">CREATE</span>
+                    <span class="text-lionGold">•</span>
+                    <span class="text-lionGold">ROAR</span>
+                    <span class="text-white">•</span>
+                    <span class="text-white">HACK</span>
+                    <span class="text-lionGold">•</span>
+                    <span class="text-lionGold">WIN</span>
+                    <span class="text-white">•</span>
+                    <span class="text-white">LEARN</span>
+                    <span class="text-lionGold">•</span>
+                </div>
+                <div class="marquee-content" aria-hidden="true">
+                    <span class="text-lionGold">BUILD</span>
+                    <span class="text-white">•</span>
+                    <span class="text-white">INNOVATE</span>
+                    <span class="text-lionGold">•</span>
+                    <span class="text-lionGold">CODE</span>
+                    <span class="text-white">•</span>
+                    <span class="text-white">CREATE</span>
+                    <span class="text-lionGold">•</span>
+                    <span class="text-lionGold">ROAR</span>
+                    <span class="text-white">•</span>
+                    <span class="text-white">HACK</span>
+                    <span class="text-lionGold">•</span>
+                    <span class="text-lionGold">WIN</span>
+                    <span class="text-white">•</span>
+                    <span class="text-white">LEARN</span>
+                    <span class="text-lionGold">•</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-32 relative overflow-hidden">
+        <!-- Floating decorative shapes -->
+        <div class="floating-shape w-64 h-64 bg-lionGold top-20 -left-32"></div>
+        <div class="floating-shape w-48 h-48 bg-lionGreenLight bottom-20 -right-24" style="animation-delay: -4s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center relative z-10">
+            
+            <!-- Text Content -->
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="h-px w-12 bg-lionGold"></div>
+                    <span class="text-lionGold font-bold tracking-widest text-sm uppercase">The Mission</span>
+                </div>
+                <h2 class="text-5xl font-black font-display mb-8 text-white leading-tight">THE <span class="text-lionGold">JUNGLE</span><br>AWAITS YOU.</h2>
+                <p class="text-gray-400 mb-6 leading-relaxed text-lg">
+                    LionHacks is a 12-hour invention marathon where students from across the region come together to turn their wildest ideas into reality. Whether you're a coding wizard or a complete beginner, there's a place for you in our jungle.
+                </p>
+                <div class="space-y-4 pt-4 border-t border-white/10">
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-10 h-10 rounded-full bg-lionGold/10 flex items-center justify-center text-lionGold group-hover:bg-lionGold group-hover:text-black transition-colors">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">$500+ in Prizes</span>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-10 h-10 rounded-full bg-lionGold/10 flex items-center justify-center text-lionGold group-hover:bg-lionGold group-hover:text-black transition-colors">
+                            <i data-lucide="pizza" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">Free Food & Energy Drinks</span>
+                    </div>
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-10 h-10 rounded-full bg-lionGold/10 flex items-center justify-center text-lionGold group-hover:bg-lionGold group-hover:text-black transition-colors">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">Workshops by GDG Leads</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 gap-6 relative">
+                <!-- Decor dots -->
+                <div class="absolute -top-10 -right-10 w-24 h-24 bg-lionGold opacity-10 rounded-full blur-2xl"></div>
+                
+                <div class="glass-card p-8 rounded-3xl text-center hover:bg-lionGold/10" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-5xl font-black text-white mb-2 font-display">50<span class="text-lionGold">+</span></div>
+                    <div class="text-xs text-gray-400 uppercase tracking-[0.2em] font-bold">Hackers</div>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center hover:bg-lionGold/10" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-5xl font-black text-white mb-2 font-display">12<span class="text-lionGold">h</span></div>
+                    <div class="text-xs text-gray-400 uppercase tracking-[0.2em] font-bold">Marathon</div>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center col-span-2 hover:bg-lionGold/10" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-5xl font-black text-white mb-2 font-display">3</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-[0.2em] font-bold">Core Tracks</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO SHOULD ATTEND - NexHacks Inspired -->
+    <section class="py-24 relative bg-gradient-to-b from-black/30 to-transparent">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-lionGold font-bold tracking-widest text-sm uppercase block mb-3">For Everyone</span>
+                <h2 class="text-4xl md:text-5xl font-black font-display text-white">WHO SHOULD <span class="text-lionGold">ATTEND</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-card p-8 rounded-3xl text-center group cursor-pointer">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-lionGold/10 flex items-center justify-center group-hover:bg-lionGold transition-all">
+                        <i data-lucide="code" class="w-8 h-8 text-lionGold group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Developers</h4>
+                    <p class="text-gray-400 text-sm">Build cool stuff</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center group cursor-pointer">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-lionGold/10 flex items-center justify-center group-hover:bg-lionGold transition-all">
+                        <i data-lucide="palette" class="w-8 h-8 text-lionGold group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Designers</h4>
+                    <p class="text-gray-400 text-sm">Create beautiful UX</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center group cursor-pointer">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-lionGold/10 flex items-center justify-center group-hover:bg-lionGold transition-all">
+                        <i data-lucide="lightbulb" class="w-8 h-8 text-lionGold group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Innovators</h4>
+                    <p class="text-gray-400 text-sm">Share your ideas</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl text-center group cursor-pointer">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-lionGold/10 flex items-center justify-center group-hover:bg-lionGold transition-all">
+                        <i data-lucide="rocket" class="w-8 h-8 text-lionGold group-hover:text-black transition-colors"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-2">Beginners</h4>
+                    <p class="text-gray-400 text-sm">Start your journey</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- TRACKS SECTION -->
+<section id="tracks" class="py-32 relative bg-black/20">
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-20" data-aos="fade-up">
+      <span class="text-lionGold font-bold tracking-widest text-sm uppercase block mb-3">Choose Your Challenge</span>
+      <h2 class="text-4xl md:text-5xl font-black font-display text-white">
+        EVENT <span class="text-lionGold">TRACKS</span>
+      </h2>
+      <p class="mt-4 text-gray-400 max-w-2xl mx-auto">
+        Tracks help teams align ideas and help judges compare similar projects.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Track: Education -->
+      <div class="glass-card p-10 rounded-3xl relative overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-bl-[100px] transition-all duration-500 group-hover:scale-110"></div>
+
+        <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-7 border border-blue-500/20
+                    group-hover:bg-blue-500 group-hover:text-black transition-all">
+          <i data-lucide="graduation-cap" class="w-8 h-8 text-blue-400 group-hover:text-black transition-colors"></i>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors">Education</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Tools that improve learning, campus life, study habits, or accessibility.
+        </p>
+
+        <div class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">Examples</div>
+        <ul class="space-y-2 text-sm text-gray-300">
+          <li class="flex gap-2"><span class="text-blue-400">•</span>Study planner or habit tracker</li>
+          <li class="flex gap-2"><span class="text-blue-400">•</span>Tutor matching or peer help</li>
+          <li class="flex gap-2"><span class="text-blue-400">•</span>Flashcards or quiz generator</li>
+        </ul>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Student tools</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Accessibility</span>
+        </div>
+      </div>
+
+      <!-- Track: FinTech -->
+      <div class="glass-card p-10 rounded-3xl relative overflow-hidden group border-lionGold/30" data-aos="fade-up" data-aos-delay="200">
+        <div class="absolute top-0 left-0 w-40 h-40 bg-lionGold/10 rounded-br-[120px] transition-all duration-500 group-hover:scale-110"></div>
+
+        <div class="w-16 h-16 bg-lionGold/10 rounded-2xl flex items-center justify-center mb-7 border border-lionGold/20
+                    group-hover:bg-lionGold group-hover:text-black transition-all">
+          <i data-lucide="wallet" class="w-8 h-8 text-lionGold group-hover:text-black transition-colors"></i>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-lionGold transition-colors">FinTech</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Apps that help people save, budget, pay, invest, or reduce financial stress.
+        </p>
+
+        <div class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">Examples</div>
+        <ul class="space-y-2 text-sm text-gray-300">
+          <li class="flex gap-2"><span class="text-lionGold">•</span>Budget tracker or expense split</li>
+          <li class="flex gap-2"><span class="text-lionGold">•</span>Scholarship or aid finder</li>
+          <li class="flex gap-2"><span class="text-lionGold">•</span>Micro-savings goal tracker</li>
+        </ul>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Budgeting</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Student money</span>
+        </div>
+      </div>
+
+      <!-- Track: Healthcare -->
+      <div class="glass-card p-10 rounded-3xl relative overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-bl-[100px] transition-all duration-500 group-hover:scale-110"></div>
+
+        <div class="w-16 h-16 bg-red-500/10 rounded-2xl flex items-center justify-center mb-7 border border-red-500/20
+                    group-hover:bg-red-500 group-hover:text-black transition-all">
+          <i data-lucide="activity" class="w-8 h-8 text-red-400 group-hover:text-black transition-colors"></i>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-red-400 transition-colors">Healthcare</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Wellness, mental health, safety, or medical-support tools.
+        </p>
+
+        <div class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">Examples</div>
+        <ul class="space-y-2 text-sm text-gray-300">
+          <li class="flex gap-2"><span class="text-red-400">•</span>Mood check-ins or journaling</li>
+          <li class="flex gap-2"><span class="text-red-400">•</span>Medication reminders and logs</li>
+          <li class="flex gap-2"><span class="text-red-400">•</span>Campus safety and emergency info</li>
+        </ul>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Wellness</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Safety</span>
+        </div>
+      </div>
+
+      <!-- Track: Hardware -->
+      <div class="glass-card p-10 rounded-3xl relative overflow-hidden group" data-aos="fade-up" data-aos-delay="400">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-bl-[100px] transition-all duration-500 group-hover:scale-110"></div>
+
+        <div class="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-7 border border-emerald-500/20
+                    group-hover:bg-emerald-500 group-hover:text-black transition-all">
+          <i data-lucide="cpu" class="w-8 h-8 text-emerald-400 group-hover:text-black transition-colors"></i>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-emerald-400 transition-colors">Hardware</h3>
+        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+          Physical builds: sensors, IoT, embedded systems, or smart devices.
+        </p>
+
+        <div class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">Examples</div>
+        <ul class="space-y-2 text-sm text-gray-300">
+          <li class="flex gap-2"><span class="text-emerald-400">•</span>Smart energy or room monitor</li>
+          <li class="flex gap-2"><span class="text-emerald-400">•</span>Wearable alert or safety device</li>
+          <li class="flex gap-2"><span class="text-emerald-400">•</span>Sensor dashboard (IoT + web)</li>
+        </ul>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">IoT</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">Sensors</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- SCHEDULE SECTION -->
+    <section id="schedule" class="py-32 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-4xl font-black font-display text-center mb-6 text-white" data-aos="fade-down">MARCH 14 <span class="text-lionGold">TIMELINE</span></h2>
+            <p class="text-center text-gray-400 mb-16" data-aos="fade-up">13 hours of building, learning, and winning</p>
+            
+            <!-- Schedule Grid -->
+            <div class="space-y-4">
+                <!-- Registration & Breakfast -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50" data-aos="fade-up">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">8:00 AM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors">Registration & Breakfast</h3>
+                        <p class="text-gray-400 text-sm mt-1">Check-in, swag collection, and light breakfast/coffee.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="coffee" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Opening Ceremony -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50" data-aos="fade-up" data-aos-delay="50">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">8:00 AM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors">Opening Ceremony</h3>
+                        <p class="text-gray-400 text-sm mt-1">Theme reveal, rules, and sponsor greetings.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="megaphone" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Hacking Begins -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50 border-lionGold/40" data-aos="fade-up" data-aos-delay="100">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">8:30 AM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors flex items-center gap-2">
+                            Hacking Begins
+                            <span class="px-2 py-1 bg-lionGold text-black text-xs font-bold rounded">START</span>
+                        </h3>
+                        <p class="text-gray-400 text-sm mt-1">Teams start brainstorming and environment setup.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="code" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Tech Talk 1 -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50" data-aos="fade-up" data-aos-delay="150">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">10:30 AM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors">Tech Talk 1</h3>
+                        <p class="text-gray-400 text-sm mt-1">A 20-min session from the Industry Expert.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="presentation" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Lunch Break -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50" data-aos="fade-up" data-aos-delay="200">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">12:30 PM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors">Lunch Break</h3>
+                        <p class="text-gray-400 text-sm mt-1">Best served as grab-and-go to keep teams moving. (Burritos, Gyros, etc.)</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="utensils" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Mentorship Rounds -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50" data-aos="fade-up" data-aos-delay="250">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">1:30 PM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors">Mentorship Rounds</h3>
+                        <p class="text-gray-400 text-sm mt-1">Experts circulate to help teams stuck on bugs.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="users" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Tech Talk 2 -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50 opacity-80" data-aos="fade-up" data-aos-delay="300">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">3:00 PM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors flex items-center gap-2">
+                            Tech Talk 2
+                            <span class="px-2 py-1 bg-white/10 text-gray-400 text-xs font-bold rounded">OPTIONAL</span>
+                        </h3>
+                        <p class="text-gray-400 text-sm mt-1">A 20-min session from the Industry Expert (if anyone available).</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="presentation" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Mid-Way Energy Boost -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50" data-aos="fade-up" data-aos-delay="350">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">4:30 PM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors">Mid-Way Energy Boost</h3>
+                        <p class="text-gray-400 text-sm mt-1">Quick "No-Code" mini-game or physical stretch session.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="zap" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Dinner & Final Push -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50 opacity-80" data-aos="fade-up" data-aos-delay="400">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">6:00 PM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors flex items-center gap-2">
+                            Dinner & Final Push
+                            <span class="px-2 py-1 bg-white/10 text-gray-400 text-xs font-bold rounded">OPTIONAL</span>
+                        </h3>
+                        <p class="text-gray-400 text-sm mt-1">Last chance to refine features and squash bugs. (Pizza party!)</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="pizza" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Hacking Ends -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50 border-red-500/40" data-aos="fade-up" data-aos-delay="450">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-red-400 font-bold text-lg">6:30 PM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-red-400 transition-colors flex items-center gap-2">
+                            Hacking Ends
+                            <span class="px-2 py-1 bg-red-500 text-white text-xs font-bold rounded">STOP</span>
+                        </h3>
+                        <p class="text-gray-400 text-sm mt-1">Stop all coding; projects must be pushed/submitted.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="octagon" class="w-6 h-6 text-red-400/50 group-hover:text-red-400 transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Pitching & Demos -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50" data-aos="fade-up" data-aos-delay="500">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">7:00 PM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors">Pitching & Demos</h3>
+                        <p class="text-gray-400 text-sm mt-1">Each team gets 2–3 minutes to present their build.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="mic" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+
+                <!-- Awards & Closing -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 group hover:border-lionGold/50 border-lionGold/40" data-aos="fade-up" data-aos-delay="550">
+                    <div class="md:w-32 shrink-0">
+                        <div class="text-lionGold font-bold text-lg">9:00 PM</div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white group-hover:text-lionGold transition-colors flex items-center gap-2">
+                            Awards & Closing
+                            <span class="px-2 py-1 bg-lionGold text-black text-xs font-bold rounded">🏆 FINALE</span>
+                        </h3>
+                        <p class="text-gray-400 text-sm mt-1">Winners announced and group photos.</p>
+                    </div>
+                    <div class="shrink-0">
+                        <i data-lucide="trophy" class="w-6 h-6 text-lionGold/50 group-hover:text-lionGold transition-colors"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION - NexHacks Inspired -->
+    <section id="faq" class="py-24 relative">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-lionGold font-bold tracking-widest text-sm uppercase block mb-3">Questions</span>
+                <h2 class="text-4xl md:text-5xl font-black font-display text-white">HAVE A <span class="text-lionGold">QUESTION?</span></h2>
+            </div>
+            
+            <div class="space-y-4" data-aos="fade-up" data-aos-delay="200">
+                <details class="glass-card rounded-2xl group cursor-pointer">
+                    <summary class="p-6 flex justify-between items-center font-bold text-white list-none">
+                        Do I need coding experience to participate?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-lionGold transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400">
+                        Not at all! LionHacks welcomes beginners. We'll have workshops and mentors to help you learn along the way.
+                    </div>
+                </details>
+                
+                <details class="glass-card rounded-2xl group cursor-pointer">
+                    <summary class="p-6 flex justify-between items-center font-bold text-white list-none">
+                        Will food be provided at the event?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-lionGold transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400">
+                        Yes! We'll provide free meals, snacks, and energy drinks throughout the 12-hour hackathon.
+                    </div>
+                </details>
+                
+                <details class="glass-card rounded-2xl group cursor-pointer">
+                    <summary class="p-6 flex justify-between items-center font-bold text-white list-none">
+                        Can I participate solo or do I need a team?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-lionGold transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400">
+                        You can do both! Come solo and find teammates at the event, or register with your own team of up to 3 people.
+                    </div>
+                </details>
+                
+                <details class="glass-card rounded-2xl group cursor-pointer">
+                    <summary class="p-6 flex justify-between items-center font-bold text-white list-none">
+                        What should I bring?
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-lionGold transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400">
+                        Bring your laptop, charger, and your creativity! We'll provide everything else including WiFi, power strips, and a great venue.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- POWERED BY -->
+    <section id="powered-by" class="py-24 border-t border-white/5 bg-gradient-to-b from-transparent to-[#00100c]">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-sm font-bold uppercase tracking-[0.3em] text-gray-500 mb-16" data-aos="fade-in">Powered By</h3>
+            <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24" data-aos="zoom-in">
+                <!-- GDG Logo -->
+                <div class="flex flex-col items-center gap-3 hover:scale-110 transition-transform cursor-pointer group">
+                    <div class="w-24 h-24 rounded-2xl bg-white/10 border border-lionGold/20 flex items-center justify-center group-hover:border-lionGold group-hover:bg-lionGold/10 transition-all overflow-hidden p-2">
+                        <img src="images/logogdg.jpg" alt="GDG Logo" class="w-full h-full object-contain rounded-xl">
+                    </div>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest font-bold">GDG On Campus</span>
+                </div>
+                <!-- SLU STEM Center -->
+                <div class="flex flex-col items-center gap-3 hover:scale-110 transition-transform cursor-pointer group">
+                    <div class="w-24 h-24 rounded-2xl bg-white/10 border border-lionGold/20 flex items-center justify-center group-hover:border-lionGold group-hover:bg-lionGold/10 transition-all overflow-hidden p-2">
+                        <img src="images/STEM.png" alt="STEM Center Logo" class="w-full h-full object-contain">
+                    </div>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest font-bold">SLU STEM Center</span>
+                </div>
+                <!-- ACM Logo -->
+                <div class="flex flex-col items-center gap-3 hover:scale-110 transition-transform cursor-pointer group">
+                    <div class="w-24 h-24 rounded-2xl bg-white/10 border border-lionGold/20 flex items-center justify-center group-hover:border-lionGold group-hover:bg-lionGold/10 transition-all overflow-hidden p-2">
+                        <img src="images/acm.jpg" alt="ACM Logo" class="w-full h-full object-contain rounded-xl">
+                    </div>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest font-bold">ACM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPONSORS -->
+    <section id="sponsors" class="py-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-sm font-bold uppercase tracking-[0.3em] text-white mb-6" data-aos="fade-in">Our Sponsors</h3>
+            <p class="text-white/80 mb-16 max-w-2xl mx-auto" data-aos="fade-in" data-aos-delay="100">Thank you to our amazing sponsors for making LionHacks possible!</p>
+            
+            <!-- Gold Sponsors -->
+            <div class="mb-16" data-aos="fade-up">
+                <h4 class="gold-sponsor-title text-lg font-bold uppercase tracking-widest text-white mb-8">
+                    Gold Sponsors
+                </h4>
+                <div class="flex flex-wrap justify-center items-center gap-12">
+                    <!-- North Oaks -->
+                    <div class="flex flex-col items-center gap-4 hover:scale-105 transition-transform cursor-pointer group">
+                        <div class="w-48 h-32 rounded-2xl bg-white border-2 border-white/20 flex items-center justify-center group-hover:border-lionGold group-hover:shadow-[0_0_30px_rgba(255,215,0,0.3)] transition-all overflow-hidden p-4">
+                            <img src="images/northoaks.png" alt="North Oaks" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-sm text-white uppercase tracking-widest font-bold">North Oaks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA - NexHacks Inspired -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-lionGreen to-lionGreenLight opacity-50"></div>
+        <div class="floating-shape w-96 h-96 bg-lionGold top-0 right-0" style="opacity: 0.15;"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10" data-aos="zoom-in">
+            <h2 class="text-4xl md:text-6xl font-black font-display text-white mb-6">SECURE YOUR <span class="text-gold-gradient">SPOT</span> TODAY!</h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">Join 50+ hackers on March 14, 2026 for 12 hours of building, learning, and winning.</p>
+            
+            <div class="glass-card inline-block p-8 rounded-3xl border-lionGold/30">
+                <div class="text-sm text-lionGold uppercase tracking-widest font-bold mb-4">LionHacks 2026</div>
+                <ul class="text-left space-y-3 mb-8">
+                    <li class="flex items-center gap-3 text-gray-300">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-lionGold"></i>
+                        Entry to all workshops & sessions
+                    </li>
+                    <li class="flex items-center gap-3 text-gray-300">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-lionGold"></i>
+                        Free food & drinks all day
+                    </li>
+                    <li class="flex items-center gap-3 text-gray-300">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-lionGold"></i>
+                        Chance to win $500+ in prizes
+                    </li>
+                    <li class="flex items-center gap-3 text-gray-300">
+                        <i data-lucide="check-circle" class="w-5 h-5 text-lionGold"></i>
+                        LionHacks swag & certificates
+                    </li>
+                </ul>
+                <a href="https://forms.gle/USQb6NPmysJvCxDT9" target="_blank" class="inline-block w-full px-8 py-4 bg-lionGold text-lionGreen font-bold text-lg rounded-xl hover:bg-white hover:scale-105 transition-all shadow-[0_0_40px_rgba(255,215,0,0.3)]">
+                    Apply Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/10 bg-black text-center relative z-10">
+        <div class="text-2xl font-bold font-display tracking-wider mb-8">
+            <span class="text-white">LION</span><span class="text-lionGold">HACKS</span>
+        </div>
+        <div class="flex justify-center space-x-6 mb-8">
+            <a href="#" class="w-12 h-12 rounded-full bg-white/5 border border-white/5 flex items-center justify-center hover:bg-lionGold hover:text-black hover:scale-110 transition-all"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            <a href="#" class="w-12 h-12 rounded-full bg-white/5 border border-white/5 flex items-center justify-center hover:bg-lionGold hover:text-black hover:scale-110 transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+            <a href="#" class="w-12 h-12 rounded-full bg-white/5 border border-white/5 flex items-center justify-center hover:bg-lionGold hover:text-black hover:scale-110 transition-all"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+            <a href="#" class="w-12 h-12 rounded-full bg-white/5 border border-white/5 flex items-center justify-center hover:bg-lionGold hover:text-black hover:scale-110 transition-all"><i data-lucide="mail" class="w-5 h-5"></i></a>
+        </div>
+        <p class="text-gray-500 text-sm font-medium">© 2026 GDG Southeastern & SLU. <br class="md:hidden">Crafted with <span class="text-lionGold">Pride</span>.</p>
+    </footer>
+
+    <!-- 4. Initialize Animation Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // Activate Lucide Icons
+        // Init Icons
         lucide.createIcons();
 
-        // --- FORM & TAB LOGIC ---
-
-        // --- URL From Google Apps Script ---
-        // This is the URL you provided from your deployed Google Apps Script.
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEzduJ8hSNH01xKdEyCnga5CMQCXYQPBFTKz2zFcThpCvYXhMkyWURWBPU_RV44bPp6Q/exec";
-
-        // Get elements
-        const tabNav = document.getElementById('tab-nav');
-        const tabs = tabNav.querySelectorAll('.tab');
-        const formSections = document.querySelectorAll('.form-section');
-        const messageBox = document.getElementById('message-box');
-        const messageText = document.getElementById('message-text');
-        const closeMessageBtn = document.getElementById('close-message');
-        const memberForm = document.getElementById('member-application-form');
-        const boardForm = document.getElementById('board-application-form');
-
-        // Tab functionality
-        tabNav.addEventListener('click', (e) => {
-            // Use .closest() to make sure clicking the text inside the button still works
-            const tabButton = e.target.closest('.tab');
-            if (tabButton) {
-                const tabId = tabButton.dataset.tab;
-
-                // Update tabs
-                tabs.forEach(tab => tab.classList.remove('active'));
-                tabButton.classList.add('active');
-
-                // Update content
-                formSections.forEach(section => {
-                    if (section.id === `${tabId}-form`) {
-                        section.classList.add('active');
-                    } else {
-                        section.classList.remove('active');
-                    }
-                });
-            }
+        // Init AOS
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+            easing: 'ease-out-quart',
         });
 
-        // Function to show the success/error message
-        function showMessage(message, isError = false) {
-            messageText.textContent = message;
-            // You could style the error state differently if you want
-            messageBox.classList.remove('hidden');
+        // Countdown Logic (Target: March 14, 2026)
+        const updateCountdown = () => {
+            const target = new Date("Mar 14, 2026 08:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+            
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+                document.getElementById('minutes').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                document.getElementById('seconds').innerText = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+            } else {
+                 document.getElementById('days').innerText = "00";
+                 document.getElementById('hours').innerText = "00";
+                 document.getElementById('minutes').innerText = "00";
+                 document.getElementById('seconds').innerText = "00";
+            }
+        };
+
+        // Run immediately to avoid 00 flash, then update every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // --- CANVAS NETWORK ANIMATION ---
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        // Resize Canvas
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Particle Class
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5; // Slow movement
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 215, 0, 0.5)'; // Gold color
+                ctx.fill();
+            }
         }
 
-        // Close message box
-        closeMessageBtn.addEventListener('click', () => {
-            messageBox.classList.add('hidden');
-        });
-
-        // Handle Member Form Submission
-        memberForm.addEventListener('submit', async (e) => {
-            e.preventDefault(); // Stop default form submission
-            const submitButton = e.target.querySelector('button[type="submit"]');
-            const originalButtonText = submitButton.textContent;
-            
-            // Disable button and show loading text
-            submitButton.disabled = true;
-            submitButton.textContent = 'Submitting...';
-
-            // Collect form data into a structured object
-            const memberData = {
-                formType: 'member', // This tells our Google Script which sheet to use
-                name: document.getElementById('member-name').value,
-                email: document.getElementById('member-email').value,
-                interest: document.getElementById('member-interest').value,
-                topics: {
-                    ai: document.getElementById('topic-ai').checked,
-                    cloud: document.getElementById('topic-cloud').checked,
-                    web: document.getElementById('topic-web').checked,
-                    mobile: document.getElementById('topic-mobile').checked
-                }
-            };
-
-            try {
-                const response = await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'text/plain;charset=utf-8', // Use text/plain for this method
-                    },
-                    mode: 'no-cors', // Required for this type of Google Script request
-                    body: JSON.stringify(memberData),
-                });
-                
-                // NOTE: "no-cors" mode means we can't actually read the response.
-                // We'll just assume it worked if the request didn't throw an error.
-                // This is a limitation of this simple Google Apps Script method.
-                
-                showMessage('Thank you for your interest! We will get back to you soon.');
-                e.target.reset(); // Clear the form
-
-            } catch (error) {
-                // Handle network errors
-                console.error('Member form submission error:', error);
-                showMessage('An error occurred. Please try again later.', true);
-            } finally {
-                // Re-enable button and restore text
-                submitButton.disabled = false;
-                submitButton.textContent = originalButtonText;
+        // Init Particles
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(window.innerWidth / 10, 100); // Responsive count
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
             }
-        });
+        }
 
-        // Handle Board Form Submission
-        boardForm.addEventListener('submit', async (e) => {
-            e.preventDefault(); // Stop default form submission
-            const submitButton = e.target.querySelector('button[type="submit"]');
-            const originalButtonText = submitButton.textContent;
+        // Animation Loop
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
             
-            // Disable button and show loading text
-            submitButton.disabled = true;
-            submitButton.textContent = 'Submitting...';
+            // Draw connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
 
-            // Collect form data
-            const boardData = {
-                formType: 'board', // This tells our Google Script which sheet to use
-                name: document.getElementById('board-name').value,
-                email: document.getElementById('board-email').value,
-                reason: document.getElementById('board-reason').value,
-                experience: document.getElementById('board-experience').value,
-                areas: {
-                    events: document.getElementById('area-events').checked,
-                    sponsors: document.getElementById('area-sponsors').checked,
-                    marketing: document.getElementById('area-marketing').checked,
-                    tech: document.getElementById('area-tech').checked
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 215, 0, ${0.15 - distance/1000})`; // Fading gold lines
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
                 }
-            };
-
-            try {
-                const response = await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'text/plain;charset=utf-8', // Use text/plain
-                    },
-                    mode: 'no-cors', // Required
-                    body: JSON.stringify(boardData),
-                });
-                
-                // As above, we can't read the response, so we'll be optimistic.
-                showMessage('Thank you for applying! The board will review your application.');
-                e.target.reset(); // Clear the form
-
-            } catch (error) {
-                // Handle network errors
-                console.error('Board form submission error:', error);
-                showMessage('An error occurred. Please try again later.', true);
-            } finally {
-                // Re-enable button and restore text
-                submitButton.disabled = false;
-                submitButton.textContent = originalButtonText;
             }
-        });
+
+            // Draw particles
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        initParticles();
+        animate();
 
     </script>
 </body>
 </html>
-
